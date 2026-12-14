@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Detective player profile, rank points, XP, stats, friends, economy balances, and synced preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "codename": { "type": "string" },
+        "playerCode": { "type": "string" },
+        "bio": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "region": { "type": "string" },
+        "showRegionPublic": { "type": "boolean" },
+        "avatarId": { "type": "string" },
+        "frameId": { "type": "string" },
+        "backdropId": { "type": "string" },
+        "rankPoints": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "seasonNumber": { "type": "integer" },
+        "seasonStartEpochMs": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "lastDailySolvedDate": { "type": "string" },
+        "totalSolved": { "type": "integer" },
+        "casesPlayed": { "type": "integer" },
+        "fastestSolveSec": { "type": "integer" },
+        "totalCoinsEarned": { "type": "integer" },
+        "totalScore": { "type": "integer" },
+        "weeklySolved": { "type": "integer" },
+        "weeklyScore": { "type": "integer" },
+        "weeklyWeekKey": { "type": "string" },
+        "solvedCaseIds": { "type": "array" },
+        "badgesEarned": { "type": "integer" },
+        "showcaseBadges": { "type": "array" },
+        "friendIds": { "type": "array" },
+        "packsUnlocked": { "type": "boolean" },
+        "unlockedPackIds": { "type": "array" },
+        "unlockedCosmeticIds": { "type": "array" },
+        "lives": { "type": "integer" },
+        "lastLifeRefillEpochMs": { "type": "integer" },
+        "unlimitedLivesUntilEpochMs": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "diamonds": { "type": "integer" },
+        "freeHintTokens": { "type": "integer" },
+        "dailyCheckInDay": { "type": "integer" },
+        "lastCheckInDate": { "type": "string" },
+        "lastLuckySpinDate": { "type": "string" },
+        "adRewardsDate": { "type": "string" },
+        "adRewardsToday": { "type": "integer" },
+        "offlineCoinsDate": { "type": "string" },
+        "offlineCoinsToday": { "type": "integer" },
+        "starterPackClaimed": { "type": "boolean" },
+        "firstLaunchEpochMs": { "type": "integer" },
+        "claimedAchievements": { "type": "array" },
+        "missionDayKey": { "type": "string" },
+        "dailyMissionProgress": { "type": "object" },
+        "claimedDailyMissions": { "type": "array" },
+        "dailyChestClaimed": { "type": "boolean" },
+        "missionWeekKey": { "type": "string" },
+        "weeklyMissionProgress": { "type": "object" },
+        "claimedWeeklyMissions": { "type": "array" },
+        "winStreakInRow": { "type": "integer" },
+        "perfectCasesCount": { "type": "integer" },
+        "under90Count": { "type": "integer" },
+        "under60Count": { "type": "integer" },
+        "under40Count": { "type": "integer" },
+        "zeroHintWinsCount": { "type": "integer" },
+        "challengesCompletedCount": { "type": "integer" },
+        "referralCount": { "type": "integer" },
+        "referredByCode": { "type": "string" },
+        "highestRegionRank": { "type": "integer" },
+        "soundEnabled": { "type": "boolean" },
+        "ambientRainEnabled": { "type": "boolean" },
+        "darkNoirMode": { "type": "boolean" },
+        "reduceEffects": { "type": "boolean" },
+        "dataSaverMode": { "type": "boolean" },
+        "graphicsQuality": { "type": "string" },
+        "thunderEnabled": { "type": "boolean" },
+        "googleLinked": { "type": "boolean" },
+        "facebookLinked": { "type": "boolean" },
+        "storyChaptersSolved": { "type": "integer" },
+        "seasonPassXp": { "type": "integer" },
+        "seasonPassPremium": { "type": "boolean" },
+        "seasonPassClaimedFree": { "type": "array" },
+        "seasonPassClaimedPremium": { "type": "array" },
+        "clanId": { "type": "string" },
+        "clanWeeklyGoalClaimedWeek": { "type": "string" },
+        "tutorialCompleted": { "type": "boolean" },
+        "hasSeenOnboarding": { "type": "boolean" },
+        "lastSeenAppVersion": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "notifyDailyCase": { "type": "boolean" },
+        "notifyLivesFull": { "type": "boolean" },
+        "notifyStreakEnding": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "codename", "playerCode", "bio", "countryCode", "region", "showRegionPublic",
+        "avatarId", "frameId", "backdropId", "rankPoints", "xp", "seasonNumber", "seasonStartEpochMs",
+        "streakCount", "bestStreak", "lastDailySolvedDate",
+        "totalSolved", "casesPlayed", "fastestSolveSec", "totalCoinsEarned",
+        "totalScore", "weeklySolved", "weeklyScore", "weeklyWeekKey",
+        "solvedCaseIds", "badgesEarned", "showcaseBadges", "friendIds",
+        "packsUnlocked", "unlockedPackIds", "unlockedCosmeticIds",
+        "lives", "lastLifeRefillEpochMs", "unlimitedLivesUntilEpochMs",
+        "coins", "diamonds", "freeHintTokens",
+        "dailyCheckInDay", "lastCheckInDate", "lastLuckySpinDate",
+        "adRewardsDate", "adRewardsToday", "offlineCoinsDate", "offlineCoinsToday",
+        "starterPackClaimed", "firstLaunchEpochMs", "claimedAchievements",
+        "soundEnabled", "ambientRainEnabled", "darkNoirMode", "reduceEffects", "dataSaverMode",
+        "googleLinked", "facebookLinked", "createdAt", "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public global, regional, and friends leaderboard entry without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "codename": { "type": "string" },
+        "playerCode": { "type": "string" },
+        "bio": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "region": { "type": "string" },
+        "showRegionPublic": { "type": "boolean" },
+        "avatarId": { "type": "string" },
+        "frameId": { "type": "string" },
+        "rankPoints": { "type": "integer" },
+        "level": { "type": "integer" },
+        "weeklySolved": { "type": "integer" },
+        "weeklyScore": { "type": "integer" },
+        "totalSolved": { "type": "integer" },
+        "totalScore": { "type": "integer" },
+        "winRatePercent": { "type": "integer" },
+        "fastestSolveSec": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "totalCoinsEarned": { "type": "integer" },
+        "showcaseBadges": { "type": "array" },
+        "rankTitle": { "type": "string" },
+        "weekKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "codename", "playerCode", "bio", "countryCode", "region", "showRegionPublic",
+        "avatarId", "frameId", "rankPoints", "level",
+        "weeklySolved", "weeklyScore", "totalSolved", "totalScore",
+        "winRatePercent", "fastestSolveSec", "streakCount", "bestStreak", "totalCoinsEarned",
+        "showcaseBadges", "rankTitle", "weekKey", "createdAt", "updatedAt"
+      ]
+    },
+    "PlayerReport": {
+      "title": "PlayerReport",
+      "description": "Moderation report filed by a player against an offensive profile.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reportedUid": { "type": "string" },
+        "reportedCodename": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "reportedCodename", "reason", "createdAt"]
+    },
+    "CustomCase": {
+      "title": "CustomCase",
+      "description": "Mystery case authored via the hidden /admin screen.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "packId": { "type": "string", "enum": ["crime_scene", "museum", "mansion", "train"] },
+        "story": { "type": "string" },
+        "suspects": { "type": "array" },
+        "questions": { "type": "array" },
+        "culpritIndex": { "type": "integer" },
+        "difficulty": { "type": "string" },
+        "globalCase": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "packId", "story", "suspects", "questions", "culpritIndex",
+        "difficulty", "globalCase", "createdByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Head-to-head mystery challenge created by a detective for a friend.",
+      "type": "object",
+      "properties": {
+        "challengerUid": { "type": "string" },
+        "challengerName": { "type": "string" },
+        "caseId": { "type": "string" },
+        "challengerScore": { "type": "integer" },
+        "challengerTimeSec": { "type": "integer" },
+        "challengerBadgesLeft": { "type": "integer" },
+        "responderUid": { "type": "string" },
+        "responderCodename": { "type": "string" },
+        "responderScore": { "type": "integer" },
+        "responderTimeSec": { "type": "integer" },
+        "responderBadgesLeft": { "type": "integer" },
+        "challengerRewardClaimed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challengerUid", "challengerName", "caseId", "challengerScore", "challengerTimeSec", "challengerBadgesLeft", "challengerRewardClaimed", "createdAt"]
+    },
+    "Referral": {
+      "title": "Referral",
+      "description": "Friend invite referral claim linking referred player to referrer invite code.",
+      "type": "object",
+      "properties": {
+        "referredUid": { "type": "string" },
+        "referrerCode": { "type": "string" },
+        "rewardGrantedToReferrer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referredUid", "referrerCode", "rewardGrantedToReferrer", "createdAt"]
+    },
+    "Clan": {
+      "title": "Clan",
+      "description": "Detective agency/clan with up to 30 members and weekly goals.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "description": { "type": "string" },
+        "leaderUid": { "type": "string" },
+        "leaderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberCount": { "type": "integer" },
+        "weeklyCasesSolved": { "type": "integer" },
+        "totalRankPoints": { "type": "integer" },
+        "weekKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "leaderUid", "memberUids", "memberCount", "weeklyCasesSolved", "totalRankPoints", "createdAt", "updatedAt"]
+    },
+    "ClanMessage": {
+      "title": "ClanMessage",
+      "description": "Chat message inside a detective agency/clan.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderCodename": { "type": "string" },
+        "senderRankTitle": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderCodename", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated detective profile, rank points, cloud economy, and synced preferences."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard and inspectable detective profiles without PII."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PlayerReport" },
+      "description": "Abuse and offensive name reports."
+    },
+    "/custom_cases/{caseId}": {
+      "schema": { "$ref": "#/entities/CustomCase" },
+      "description": "Custom mystery cases created via the hidden /admin screen."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "Friend mystery challenges and head-to-head results."
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/Referral" },
+      "description": "Invite referral claims."
+    },
+    "/clans/{clanId}": {
+      "schema": { "$ref": "#/entities/Clan" },
+      "description": "Detective agencies/clans (up to 30 members)."
+    },
+    "/clans/{clanId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ClanMessage" },
+      "description": "Clan member real-time chat messages."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Case Cracker",
+  "description": "Dark noir detective mystery game with daily cases, timed clue rounds, streak tracking, and weekly leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

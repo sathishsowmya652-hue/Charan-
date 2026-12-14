@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer thin gold badge ring centered in 66dp safe zone (radius 30 around 54,54) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeColor="#D4A64A"
+        android:strokeWidth="2.4" />
+
+    <!-- Cream pale moon behind silhouette -->
+    <path
+        android:fillColor="#E8DCC0"
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26 Z" />
+
+    <!-- Subtle fingerprint ridges inside moon -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,42 A11,13 0 0,1 52,33"
+        android:strokeAlpha="0.16"
+        android:strokeColor="#070709"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M37,43 A8,10 0 0,1 50,36"
+        android:strokeAlpha="0.16"
+        android:strokeColor="#070709"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.0" />
+
+    <!-- Solid black Sherlock silhouette facing right (deerstalker hat + face profile + high collar) -->
+    <path
+        android:fillColor="#070709"
+        android:pathData="M31,73 L33,60 L37,52 L37,48 L30,47 L35,43 C36,33 50,31 56,39 L63,42 L56,45 L57,48 L61,51 L57,52.5 L57.5,54 L56,56 L56.5,58 L52,59 L54,55.5 L56,64 L58,76 C50,81 38,80 31,73 Z" />
+
+    <!-- Deerstalker subtle tie line -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,37 L46,44"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#E8DCC0"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.0" />
+
+    <!-- Small touch of blood red curl accent -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M62,53 C60,48 65,45 63,39"
+        android:strokeColor="#B3202A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.3" />
+
+    <!-- Magnifying glass handle (black) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M65,61 L58,72"
+        android:strokeColor="#070709"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Magnifying glass lens (cream) + gold ring + thin black outer edge -->
+    <path
+        android:fillColor="#E8DCC0"
+        android:pathData="M69,48 A8.5,8.5 0 1,1 68.99,48 Z"
+        android:strokeColor="#D4A64A"
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M69,46.6 A9.9,9.9 0 1,1 68.99,46.6 Z"
+        android:strokeColor="#070709"
+        android:strokeWidth="0.9" />
+
+    <!-- Magnifying glass lens reflection arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M63.5,55 A5.5,5.5 0 0,1 68,50.5"
+        android:strokeColor="#FFFDF7"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+</vector>

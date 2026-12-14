@@ -1,0 +1,409 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'sathishsowmya652@gmail.com' &&
+         request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isCleanText(text) {
+      return text is string &&
+             !text.lower().matches('.*(fuck|shit|bitch|asshole).*');
+    }
+
+    function isValidRankTitle(rank) {
+      return rank is string && rank in [
+        'Rookie', 'Constable', 'Detective', 'Inspector', 'Chief Inspector', 'Master Sleuth', 'Legend',
+        'Rookie III', 'Rookie II', 'Rookie I',
+        'Constable III', 'Constable II', 'Constable I',
+        'Detective III', 'Detective II', 'Detective I',
+        'Inspector III', 'Inspector II', 'Inspector I',
+        'Chief Inspector III', 'Chief Inspector II', 'Chief Inspector I',
+        'Master Sleuth III', 'Master Sleuth II', 'Master Sleuth I',
+        'Legend III', 'Legend II', 'Legend I'
+      ];
+    }
+
+    function isValidPackId(packId) {
+      return packId is string && packId in ['crime_scene', 'museum', 'mansion', 'train'];
+    }
+
+    function isValidAvatarId(avatarId) {
+      return avatarId is string && avatarId in ['fedora', 'magnifier', 'trench', 'noir_cat', 'badge', 'lantern'];
+    }
+
+    function isValidFrameId(frameId) {
+      return frameId is string && frameId in ['classic', 'amber_edge', 'crimson_seal', 'golden_spotlight'];
+    }
+
+    function isValidBackdropId(backdropId) {
+      return backdropId is string && backdropId in ['city_rain', 'neon_fog', 'crimson_precinct'];
+    }
+
+    function isValidUserProfile(data) {
+      return data.size() <= 110 &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isCleanText(data.codename) && data.codename.size() >= 2 && data.codename.size() <= 24 &&
+             isCleanText(data.bio) && data.bio.size() <= 60 &&
+             data.rankPoints is int && data.rankPoints >= 0 && data.rankPoints <= 100000 &&
+             data.totalSolved is int && data.totalSolved >= 0 && data.totalSolved <= 100000 &&
+             data.casesPlayed is int && data.casesPlayed >= data.totalSolved && data.casesPlayed <= 200000 &&
+             data.fastestSolveSec is int && (data.fastestSolveSec == 0 || (data.fastestSolveSec >= 5 && data.fastestSolveSec <= 3600)) &&
+             data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 100000000 &&
+             data.weeklySolved is int && data.weeklySolved >= 0 && data.weeklySolved <= 5000 &&
+             data.lives is int && data.lives >= 0 && data.lives <= 15 &&
+             data.unlimitedLivesUntilEpochMs is int && data.unlimitedLivesUntilEpochMs >= 0 &&
+             data.coins is int && data.coins >= 0 && data.coins <= 5000000 &&
+             data.diamonds is int && data.diamonds >= 0 && data.diamonds <= 100000 &&
+             data.adRewardsToday is int && data.adRewardsToday >= 0 && data.adRewardsToday <= 5 &&
+             data.offlineCoinsToday is int && data.offlineCoinsToday >= 0 && data.offlineCoinsToday <= 250 &&
+             data.starterPackClaimed is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isAntiCheatEconomyTransition(next, prev) {
+      return (next.coins - prev.coins) <= 3000 &&
+             (next.diamonds - prev.diamonds) <= 600 &&
+             (next.rankPoints - prev.rankPoints) <= 1200 &&
+             (next.totalScore - prev.totalScore) <= 15000 &&
+             (next.totalSolved >= prev.totalSolved && next.totalSolved <= prev.totalSolved + 30) &&
+             (next.weeklySolved >= prev.weeklySolved && next.weeklySolved <= prev.weeklySolved + 30) &&
+             (next.unlimitedLivesUntilEpochMs <= request.time.toMillis() + 2100000) &&
+             (!prev.starterPackClaimed || next.starterPackClaimed == true);
+    }
+
+    function isValidLeaderboardIdentity(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isCleanText(data.codename) && data.codename.size() >= 2 && data.codename.size() <= 24 &&
+             data.playerCode is string && data.playerCode.size() >= 3 && data.playerCode.size() <= 20 &&
+             isCleanText(data.bio) && data.bio.size() <= 60 &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 4 &&
+             data.region is string && data.region.size() >= 2 && data.region.size() <= 40 &&
+             data.showRegionPublic is bool &&
+             isValidAvatarId(data.avatarId) &&
+             isValidFrameId(data.frameId);
+    }
+
+    function isValidLeaderboardStats(data) {
+      return data.rankPoints is int && data.rankPoints >= 0 && data.rankPoints <= 100000 &&
+             data.level is int && data.level >= 1 && data.level <= 5000 &&
+             data.weeklySolved is int && data.weeklySolved >= 0 && data.weeklySolved <= 5000 &&
+             data.weeklyScore is int && data.weeklyScore >= 0 && data.weeklyScore <= 10000000 &&
+             data.totalSolved is int && data.totalSolved >= 0 && data.totalSolved <= 100000 &&
+             data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 100000000 &&
+             data.winRatePercent is int && data.winRatePercent >= 0 && data.winRatePercent <= 100 &&
+             (data.fastestSolveSec == 0 || (data.fastestSolveSec is int && data.fastestSolveSec >= 5 && data.fastestSolveSec <= 3600)) &&
+             data.streakCount is int && data.streakCount >= 0 && data.streakCount <= 5000 &&
+             data.bestStreak is int && data.bestStreak >= 0 && data.bestStreak <= 5000 &&
+             data.totalCoinsEarned is int && data.totalCoinsEarned >= 0 && data.totalCoinsEarned <= 10000000 &&
+             data.showcaseBadges is list && data.showcaseBadges.size() <= 3 &&
+             isValidRankTitle(data.rankTitle) &&
+             data.weekKey is string && data.weekKey.size() >= 4 && data.weekKey.size() <= 16 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return isValidLeaderboardIdentity(data) && isValidLeaderboardStats(data);
+    }
+
+    function isValidCustomCase(data) {
+      return data.title is string && data.title.size() >= 3 && data.title.size() <= 80 &&
+             isValidPackId(data.packId) &&
+             data.story is string && data.story.size() >= 15 && data.story.size() <= 800 &&
+             data.suspects is list && data.suspects.size() == 4 &&
+             data.suspects[0] is map &&
+             data.questions is list && data.questions.size() == 5 &&
+             data.questions[0] is map &&
+             data.culpritIndex is int && data.culpritIndex >= 0 && data.culpritIndex <= 3 &&
+             isValidRankTitle(data.difficulty) &&
+             data.globalCase is bool &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Owner-isolated user profiles with server-side anti-cheat constraints
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().coins <= 15000 &&
+                       incoming().diamonds <= 500 &&
+                       incoming().rankPoints <= 5000 &&
+                       incoming().unlimitedLivesUntilEpochMs <= request.time.toMillis() + 2100000 &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       isAntiCheatEconomyTransition(incoming(), existing()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt;
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // Public leaderboard and inspectable detective cards (no PII)
+    match /leaderboard/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn() &&
+                     resource.data.rankPoints >= 0;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'codename', 'playerCode', 'bio', 'countryCode', 'region', 'showRegionPublic',
+                         'avatarId', 'frameId', 'rankPoints', 'level',
+                         'weeklySolved', 'weeklyScore', 'totalSolved', 'totalScore',
+                         'winRatePercent', 'fastestSolveSec', 'streakCount', 'bestStreak', 'totalCoinsEarned',
+                         'showcaseBadges', 'rankTitle', 'weekKey', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'codename', 'playerCode', 'bio', 'countryCode', 'region', 'showRegionPublic',
+                         'avatarId', 'frameId', 'rankPoints', 'level',
+                         'weeklySolved', 'weeklyScore', 'totalSolved', 'totalScore',
+                         'winRatePercent', 'fastestSolveSec', 'streakCount', 'bestStreak', 'totalCoinsEarned',
+                         'showcaseBadges', 'rankTitle', 'weekKey', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidLeaderboardEntry(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidLeaderboardEntry(incoming()) &&
+                       (incoming().rankPoints - existing().rankPoints) <= 120 &&
+                       (incoming().totalScore - existing().totalScore) <= 2500 &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'codename', 'playerCode', 'bio', 'countryCode', 'region', 'showRegionPublic',
+                         'avatarId', 'frameId', 'rankPoints', 'level',
+                         'weeklySolved', 'weeklyScore', 'totalSolved', 'totalScore',
+                         'winRatePercent', 'fastestSolveSec', 'streakCount', 'bestStreak', 'totalCoinsEarned',
+                         'showcaseBadges', 'rankTitle', 'weekKey', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // Player reports for moderation
+    match /reports/{reportId} {
+      allow get, list: if isAdmin() || (isSignedIn() && resource.data.reporterUid == request.auth.uid);
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       incoming().reporterUid == request.auth.uid &&
+                       incoming().reportedUid is string && incoming().reportedUid.size() >= 1 && incoming().reportedUid.size() <= 128 &&
+                       incoming().reportedCodename is string && incoming().reportedCodename.size() >= 1 && incoming().reportedCodename.size() <= 24 &&
+                       incoming().reason is string && incoming().reason.size() >= 3 && incoming().reason.size() <= 120 &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().keys().hasAll(['reporterUid', 'reportedUid', 'reportedCodename', 'reason', 'createdAt']) &&
+                       incoming().keys().hasOnly(['reporterUid', 'reportedUid', 'reportedCodename', 'reason', 'createdAt']);
+      allow update, delete: if false;
+    }
+
+    // Admin/custom mystery cases
+    match /custom_cases/{caseId} {
+      allow get: if isSignedIn() && isValidId(caseId) && (
+        existing().globalCase == true ||
+        existing().createdByUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.globalCase == true ||
+        resource.data.createdByUid == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isSignedIn() &&
+                       isValidId(caseId) &&
+                       isValidCustomCase(incoming()) &&
+                       incoming().createdByUid == request.auth.uid &&
+                       (incoming().globalCase == false || isAdmin()) &&
+                       incoming().keys().hasAll([
+                         'title', 'packId', 'story', 'suspects', 'questions',
+                         'culpritIndex', 'difficulty', 'globalCase',
+                         'createdByUid', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'title', 'packId', 'story', 'suspects', 'questions',
+                         'culpritIndex', 'difficulty', 'globalCase',
+                         'createdByUid', 'createdAt', 'updatedAt'
+                       ]);
+
+      allow update: if isSignedIn() &&
+                       isValidId(caseId) &&
+                       isValidCustomCase(incoming()) &&
+                       incoming().createdByUid == existing().createdByUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         isAdmin() ||
+                         (existing().createdByUid == request.auth.uid &&
+                          incoming().globalCase == existing().globalCase)
+                       ) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'packId', 'story', 'suspects', 'questions',
+                         'culpritIndex', 'difficulty', 'globalCase', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(caseId) && (
+        isAdmin() || existing().createdByUid == request.auth.uid
+      );
+    }
+
+    // Friend Head-to-Head Challenges
+    match /challenges/{challengeId} {
+      allow get: if isSignedIn() && isValidId(challengeId);
+      allow list: if isSignedIn() && (
+        resource.data.challengerUid == request.auth.uid ||
+        resource.data.responderUid == request.auth.uid
+      );
+
+      allow create: if isSignedIn() &&
+                       isValidId(challengeId) &&
+                       incoming().challengerUid == request.auth.uid &&
+                       isCleanText(incoming().challengerName) &&
+                       incoming().caseId is string && incoming().caseId.size() >= 1 &&
+                       incoming().challengerScore is int && incoming().challengerScore >= 0 && incoming().challengerScore <= 3000 &&
+                       incoming().challengerTimeSec is int && incoming().challengerTimeSec >= 5 && incoming().challengerTimeSec <= 3600 &&
+                       incoming().challengerBadgesLeft is int && incoming().challengerBadgesLeft >= 0 && incoming().challengerBadgesLeft <= 3 &&
+                       incoming().responderUid == "" &&
+                       incoming().challengerRewardClaimed == false &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+
+      allow update: if isSignedIn() &&
+                       isValidId(challengeId) &&
+                       incoming().challengerUid == existing().challengerUid &&
+                       incoming().caseId == existing().caseId &&
+                       incoming().challengerScore == existing().challengerScore &&
+                       incoming().challengerTimeSec == existing().challengerTimeSec &&
+                       (
+                         (existing().responderUid == "" &&
+                          incoming().responderUid == request.auth.uid &&
+                          incoming().responderScore is int && incoming().responderScore >= 0 && incoming().responderScore <= 3000 &&
+                          incoming().responderTimeSec is int && incoming().responderTimeSec >= 5 && incoming().responderTimeSec <= 3600) ||
+                         (existing().challengerUid == request.auth.uid &&
+                          incoming().challengerRewardClaimed == true)
+                       );
+
+      allow delete: if isSignedIn() && existing().challengerUid == request.auth.uid;
+    }
+
+    // Player Invite Referrals (+100 coins & +1 diamond each)
+    match /referrals/{referralId} {
+      allow get: if isSignedIn() && isValidId(referralId);
+      allow list: if isSignedIn() && resource.data.referrerCode is string;
+      allow create: if isSignedIn() &&
+                       isValidId(referralId) &&
+                       incoming().referredUid == request.auth.uid &&
+                       incoming().referrerCode is string && incoming().referrerCode.size() >= 3 && incoming().referrerCode.size() <= 20 &&
+                       incoming().rewardGrantedToReferrer is bool &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+      allow update: if isSignedIn() &&
+                       incoming().referredUid == existing().referredUid &&
+                       incoming().referrerCode == existing().referrerCode &&
+                       incoming().rewardGrantedToReferrer == true;
+      allow delete: if false;
+    }
+
+    // Detective Agencies / Clans (max 30 members) & Clan Chat
+    match /clans/{clanId} {
+      allow get, list: if isSignedIn();
+
+      allow create: if isSignedIn() &&
+                       isValidId(clanId) &&
+                       isCleanText(incoming().name) && incoming().name.size() >= 3 && incoming().name.size() <= 28 &&
+                       incoming().tag is string && incoming().tag.size() >= 2 && incoming().tag.size() <= 6 &&
+                       isCleanText(incoming().description) && incoming().description.size() <= 100 &&
+                       incoming().leaderUid == request.auth.uid &&
+                       incoming().memberUids is list &&
+                       incoming().memberUids.size() == 1 &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().memberCount == 1 &&
+                       incoming().weeklyCasesSolved is int && incoming().weeklyCasesSolved >= 0 &&
+                       incoming().totalRankPoints is int && incoming().totalRankPoints >= 0 &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+                       isValidId(clanId) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().memberUids is list &&
+                       incoming().memberUids.size() >= 1 &&
+                       incoming().memberUids.size() <= 30 &&
+                       incoming().memberCount == incoming().memberUids.size() &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       (
+                         // Join or leave (member modifying membership list)
+                         (
+                           (request.auth.uid in incoming().memberUids || request.auth.uid in existing().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['leaderUid', 'leaderName', 'memberUids', 'memberNames', 'memberCount', 'updatedAt'])
+                         ) ||
+                         // Existing member recording weekly case solve & RP contribution
+                         (
+                           request.auth.uid in existing().memberUids &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['weekKey', 'weeklyCasesSolved', 'totalRankPoints', 'updatedAt']) &&
+                           incoming().totalRankPoints >= existing().totalRankPoints &&
+                           incoming().totalRankPoints <= existing().totalRankPoints + 200
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(clanId) && (
+        existing().leaderUid == request.auth.uid ||
+        (request.auth.uid in existing().memberUids && existing().memberUids.size() <= 1)
+      );
+
+      match /messages/{messageId} {
+        allow get, list: if isSignedIn() &&
+          request.auth.uid in get(/databases/$(database)/documents/clans/$(clanId)).data.memberUids;
+        allow create: if isSignedIn() &&
+          isValidId(messageId) &&
+          request.auth.uid in get(/databases/$(database)/documents/clans/$(clanId)).data.memberUids &&
+          incoming().senderUid == request.auth.uid &&
+          isCleanText(incoming().text) &&
+          incoming().text.size() >= 1 && incoming().text.size() <= 200 &&
+          incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // Admin registry (read-only for existence checks)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, write: if false;
+    }
+  }
+}
